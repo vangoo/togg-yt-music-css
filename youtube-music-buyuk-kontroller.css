@@ -1,0 +1,843 @@
+:root {
+    --aa-bg: #000000;
+    --aa-card: #14171c;
+    --aa-card-elevated: #1f242d;
+    --aa-border: rgba(255, 255, 255, 0.1);
+    --aa-border-strong: rgba(255, 255, 255, 0.22);
+    --aa-text: #f1f3f4;
+    --aa-text-muted: #9aa0a6;
+    --aa-accent: #4c8df6;
+    --aa-accent-soft: rgba(76, 141, 246, 0.22);
+    --aa-radius: 26px;
+    --aa-tabs-height: 68px;
+    --ytmusic-guide-width: 0px !important;
+    --ytmusic-player-bar-height: 112px !important;
+    --ytmusic-nav-bar-height: 82px !important;
+    --ytmusic-background: var(--aa-bg) !important;
+    --ytmusic-player-bar-background: var(--aa-card) !important;
+    --ytmusic-nav-bar-background: var(--aa-card) !important;
+    --ytmusic-brand-background: var(--aa-bg) !important;
+}
+
+/* Genel koyu zemin ve okunabilirlik */
+html,
+body,
+ytmusic-app,
+ytmusic-app-layout,
+ytmusic-browse-response,
+ytmusic-section-list-renderer,
+#contents.ytmusic-section-list-renderer {
+    background: var(--aa-bg) !important;
+    color: var(--aa-text) !important;
+    font-family: "Google Sans", "Roboto", "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* Dikkat dağıtan promosyon ve bannerları gizle */
+ytmusic-mealbar-promo-renderer,
+ytmusic-promo-banner-renderer,
+ytmusic-promotion-shelf-renderer,
+[class*="premium-promo"],
+[id*="premium-promo"] {
+    display: none !important;
+}
+
+/* Yalnızca üstteki boş 82px'lik spacer divini kaldır */
+ytmusic-app-layout #nav-bar-spacer {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Üst navigasyon çubuğu */
+ytmusic-nav-bar,
+#nav-bar-background.ytmusic-app-layout {
+    height: var(--ytmusic-nav-bar-height) !important;
+    background: var(--aa-card) !important;
+    border-bottom: 1px solid var(--aa-border) !important;
+    box-shadow: none !important;
+}
+
+/* Üst bardaki orta alan ve arama çubuğu tüm boşluğu kaplasın */
+ytmusic-nav-bar .center-content {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 80% !important;
+    max-width: none !important;
+    padding: 0 24px !important;
+    box-sizing: border-box !important;
+}
+
+ytmusic-nav-bar ytmusic-search-box {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+
+ytmusic-nav-bar ytmusic-search-box .search-box,
+ytmusic-nav-bar ytmusic-search-box .search-container {
+    width: 100% !important;
+    max-width: none !important;
+    height: 52px !important;
+    min-height: 52px !important;
+    border-radius: 999px !important;
+    background: var(--aa-card-elevated) !important;
+    border: 1px solid var(--aa-border-strong) !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+ytmusic-nav-bar ytmusic-search-box .search-container {
+    border: none !important;
+    background: transparent !important;
+}
+
+ytmusic-nav-bar ytmusic-search-box input#input {
+    width: 100% !important;
+    font-size: 17px !important;
+    color: var(--aa-text) !important;
+}
+
+ytmusic-nav-bar yt-icon-button {
+    transform: scale(1.26);
+    margin: 0 6px !important;
+    border-radius: 50% !important;
+}
+
+/* Üst bardaki kullanıcı profil resmini gizle */
+ytmusic-nav-bar ytmusic-settings-button,
+ytmusic-nav-bar #avatar-btn,
+ytmusic-nav-bar yt-img-shadow#avatar-img,
+ytmusic-nav-bar button#avatar-btn,
+.cast-button {
+    display: none !important;
+}
+
+/* =========================================================
+     ÜST YATAY TAB BAR (100vw) & SOL BOŞLUK SIFIRLAMA
+     ========================================================= */
+ytmusic-app-layout #mini-guide,
+ytmusic-app-layout #mini-guide-background,
+ytmusic-nav-bar #guide-button,
+#guide-wrapper #guide-spacer {
+    display: none !important;
+}
+
+ytmusic-app-layout,
+ytmusic-app-layout[guide-persistent-and-visible],
+ytmusic-app-layout[is-mweb-modernization-enabled] {
+    --ytmusic-guide-width: 0px !important;
+}
+
+ytmusic-app-layout #content,
+ytmusic-app-layout #browse-page,
+ytmusic-browse-response {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+ytmusic-app-layout #content {
+    padding-top: var(--aa-tabs-height) !important;
+    margin-top: 0 !important;
+}
+
+tp-yt-app-drawer#guide,
+ytmusic-app-layout #guide,
+ytmusic-app-layout #guide-wrapper,
+ytmusic-guide-renderer {
+    position: fixed !important;
+    top: var(--ytmusic-nav-bar-height) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 100vw !important;
+    min-width: 100vw !important;
+    max-width: 100vw !important;
+    height: var(--aa-tabs-height) !important;
+    min-height: var(--aa-tabs-height) !important;
+    max-height: var(--aa-tabs-height) !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 4 !important;
+    background: var(--aa-card) !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--aa-border) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+    overflow: visible !important;
+}
+
+tp-yt-app-drawer#guide #contentContainer,
+ytmusic-guide-renderer #guide-content,
+ytmusic-guide-renderer #sections {
+    position: static !important;
+    width: 100vw !important;
+    min-width: 100vw !important;
+    max-width: 100vw !important;
+    height: var(--aa-tabs-height) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 16px !important;
+    margin: 0 !important;
+    background: var(--aa-card) !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+
+/* Sol menüdeki oynatma listeleri / yeni liste bölümünü gizle */
+ytmusic-guide-renderer #sections > ytmusic-guide-section-renderer:not(:first-of-type),
+ytmusic-guide-renderer #divider,
+ytmusic-guide-renderer #buttons,
+ytmusic-guide-renderer ytmusic-guide-signin-promo-renderer {
+    display: none !important;
+}
+
+/* Ana Sayfa, Keşfet ve Kitaplık yatay sekme dizilimi */
+ytmusic-guide-renderer #sections > ytmusic-guide-section-renderer:first-of-type,
+ytmusic-guide-renderer #sections > ytmusic-guide-section-renderer:first-of-type #items {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+}
+
+ytmusic-guide-renderer ytmusic-guide-entry-renderer {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+ytmusic-guide-entry-renderer tp-yt-paper-item,
+ytmusic-guide-entry-renderer paper-item {
+    min-height: 48px !important;
+    height: 48px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 28px !important;
+    border-radius: 999px !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+}
+
+ytmusic-guide-entry-renderer yt-icon {
+    transform: scale(1.12);
+    margin-right: 10px !important;
+    flex-shrink: 0 !important;
+}
+
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item,
+ytmusic-guide-entry-renderer[active] paper-item {
+    background: var(--aa-accent-soft) !important;
+    border: 1px solid rgba(76, 141, 246, 0.5) !important;
+}
+
+ytmusic-guide-entry-renderer[active] yt-icon,
+ytmusic-guide-entry-renderer[active] .title {
+    color: var(--aa-accent) !important;
+}
+
+/* =========================================================
+     ANA SAYFA MODLARI: %80 GENİŞLİK, 5x2 EŞİT BOYDA IZGARA
+     ========================================================= */
+ytmusic-browse-response ytmusic-chip-cloud-renderer {
+    width: 80% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 16px 24px 10px 24px !important;
+    box-sizing: border-box !important;
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer #chips-wrapper,
+ytmusic-browse-response ytmusic-chip-cloud-renderer #chips,
+ytmusic-browse-response ytmusic-chip-cloud-renderer iron-selector#chips {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    transform: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer #left-arrow-button,
+ytmusic-browse-response ytmusic-chip-cloud-renderer #right-arrow-button,
+ytmusic-browse-response ytmusic-chip-cloud-renderer #left-arrow,
+ytmusic-browse-response ytmusic-chip-cloud-renderer #right-arrow {
+    display: none !important;
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer,
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer > div,
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer #chip-container {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 112px !important;
+    min-height: 112px !important;
+    max-height: 112px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer a,
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer a.yt-simple-endpoint {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    border-radius: 22px !important;
+    background: #1e232d !important;
+    border: 2px solid var(--aa-border-strong) !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease !important;
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer yt-formatted-string {
+    width: 100% !important;
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+    overflow-wrap: break-word !important;
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer a:hover {
+    background: rgba(76, 141, 246, 0.2) !important;
+    border-color: var(--aa-accent) !important;
+    box-shadow: 0 6px 22px rgba(76, 141, 246, 0.32) !important;
+    transform: translateY(-1px);
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer a:active {
+    transform: scale(0.97);
+}
+
+ytmusic-browse-response ytmusic-chip-cloud-renderer ytmusic-chip-cloud-chip-renderer[is-selected] a {
+    background: var(--aa-accent) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 26px rgba(76, 141, 246, 0.5) !important;
+}
+
+/* =========================================================
+     RAFLAR (CAROUSEL): %80 GENİŞLİK, ORTALI, MAKS 5 ÖĞE
+     ========================================================= */
+/* İlk .fullbleed rafı hariç diğerlerini gizle */
+ytmusic-section-list-renderer .style-scope.ytmusic-section-list-renderer.fullbleed:nth-child(n+2 of .fullbleed) {
+    display: none !important;
+}
+
+/* Raf başlığındaki avatar, isim ve buton grubunu gizle */
+ytmusic-carousel-shelf-basic-header-renderer #thumbnail,
+ytmusic-carousel-shelf-basic-header-renderer .thumbnail,
+ytmusic-carousel-shelf-basic-header-renderer .image.style-scope.ytmusic-carousel-shelf-basic-header-renderer,
+ytmusic-carousel-shelf-basic-header-renderer .strapline,
+ytmusic-carousel-shelf-basic-header-renderer yt-formatted-string.strapline,
+ytmusic-carousel-shelf-renderer .button-group.style-scope.ytmusic-carousel-shelf-renderer {
+    display: none !important;
+}
+
+ytmusic-carousel-shelf-basic-header-renderer #previous-button,
+ytmusic-carousel-shelf-basic-header-renderer #next-button,
+ytmusic-carousel-shelf-basic-header-renderer .previous-items-button,
+ytmusic-carousel-shelf-basic-header-renderer .next-items-button,
+ytmusic-carousel #previous-button,
+ytmusic-carousel #next-button,
+ytmusic-carousel-shelf-renderer .carousel-buttons {
+    display: none !important;
+}
+
+ytmusic-carousel-shelf-renderer ytmusic-carousel {
+    width: 80% !important;
+    max-width: 80% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+}
+
+ytmusic-carousel-shelf-renderer ytmusic-carousel #items-container {
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+}
+
+ytmusic-carousel-shelf-renderer ytmusic-carousel #items {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    transform: none !important;
+    padding: 8px 0 16px 0 !important;
+    margin: 0 !important;
+    align-items: start !important;
+}
+
+/* Her rafta maksimum 5 öğe göster (6. ve sonrasını gizle) */
+ytmusic-carousel-shelf-renderer ytmusic-carousel #items > *:nth-child(n+6) {
+    display: none !important;
+}
+
+ytmusic-carousel-shelf-renderer ytmusic-carousel #items > ytmusic-two-row-item-renderer {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+ytmusic-carousel-shelf-renderer ytmusic-two-row-item-renderer .thumbnail-link,
+ytmusic-carousel-shelf-renderer ytmusic-two-row-item-renderer ytmusic-item-thumbnail-overlay-renderer,
+ytmusic-carousel-shelf-renderer ytmusic-two-row-item-renderer yt-img-shadow {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+}
+
+ytmusic-carousel-shelf-renderer ytmusic-two-row-item-renderer yt-img-shadow img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* =========================================================
+     BÜYÜK EKRAN: #main-panel GİZLİ, TAM EKRAN LİSTE
+     ========================================================= */
+ytmusic-player-page {
+    background: var(--aa-bg) !important;
+    padding: 14px 16px !important;
+}
+
+ytmusic-player-page .content.style-scope.ytmusic-player-page {
+    display: flex !important;
+    flex-direction: row !important;
+    padding: 0 0 128px 0 !important;
+}
+
+ytmusic-player-page #main-panel {
+    display: none !important;
+}
+
+ytmusic-player-page #side-panel {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    background: var(--aa-card) !important;
+    border: 1px solid var(--aa-border) !important;
+    border-radius: var(--aa-radius) !important;
+    padding: 18px 22px !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Üst sekmeler: Şarkı Sözleri ve Yorumlar gizli, yalnızca Sıradaki & Benzer */
+ytmusic-player-page tp-yt-paper-tab {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    min-height: 52px !important;
+}
+
+ytmusic-player-page #tabsContent:has(> tp-yt-paper-tab:nth-of-type(4)) > tp-yt-paper-tab:nth-of-type(2),
+ytmusic-player-page #tabsContent:has(> tp-yt-paper-tab:nth-of-type(4)) > tp-yt-paper-tab:nth-of-type(3) {
+    display: none !important;
+}
+
+ytmusic-player-page #tabsContent:not(:has(> tp-yt-paper-tab:nth-of-type(4))) > tp-yt-paper-tab:nth-of-type(2) {
+    display: none !important;
+}
+
+/* Şarkı sırası (queue) içindeki steering-chips filtre bölümünü gizle */
+ytmusic-player-queue #steering-chips,
+ytmusic-player-queue .steering-chips {
+    display: none !important;
+}
+
+/* =========================================================
+     ŞARKI LİSTESİ: ÇAKIŞMASIZ DÜZEN & TAM SATIR TIKLAMA
+     ========================================================= */
+ytmusic-player-queue-item {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 18px !important;
+    min-height: 82px !important;
+    border-radius: 18px !important;
+    padding: 10px 18px !important;
+    margin-bottom: 8px !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid transparent !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    transition: background 0.14s ease !important;
+}
+
+ytmusic-player-queue-item:hover {
+    background: var(--aa-card-elevated) !important;
+}
+
+ytmusic-player-queue-item[selected] {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid transparent !important;
+}
+
+ytmusic-player-queue-item .left-items {
+    position: static !important;
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    height: 60px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+ytmusic-player-queue-item .thumbnail-overlay,
+ytmusic-player-queue-item ytmusic-item-thumbnail-overlay-renderer {
+    position: static !important;
+    background: transparent !important;
+}
+
+ytmusic-player-queue-item .thumbnail,
+ytmusic-player-queue-item yt-img-shadow {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+ytmusic-player-queue-item .thumbnail img,
+ytmusic-player-queue-item yt-img-shadow img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+ytmusic-player-queue-item ytmusic-play-button-renderer {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 2 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-left: 26px !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+ytmusic-player-queue-item ytmusic-play-button-renderer #play-button,
+ytmusic-player-queue-item ytmusic-play-button-renderer .content-wrapper {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: rgba(20, 23, 28, 0.72) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;
+}
+
+ytmusic-player-queue-item ytmusic-play-button-renderer yt-icon {
+    width: 28px !important;
+    height: 28px !important;
+    color: #ffffff !important;
+}
+
+/* Sadece şu an çalan şarkının ikonu mavi ve belirgin */
+ytmusic-player-queue-item[selected] ytmusic-play-button-renderer #play-button,
+ytmusic-player-queue-item[selected] ytmusic-play-button-renderer .content-wrapper {
+    background: var(--aa-accent) !important;
+    box-shadow: 0 2px 12px rgba(76, 141, 246, 0.55) !important;
+}
+
+ytmusic-player-queue-item .song-info {
+    position: relative !important;
+    z-index: 1 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+}
+
+ytmusic-player-queue-item .song-title,
+ytmusic-player-queue-item[selected] .song-title {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    color: var(--aa-text) !important;
+    opacity: 1 !important;
+}
+
+ytmusic-player-queue-item .byline,
+ytmusic-player-queue-item[selected] .byline {
+    font-size: 15px !important;
+    color: var(--aa-text-muted) !important;
+    opacity: 1 !important;
+}
+
+ytmusic-player-queue-item .duration {
+    position: relative !important;
+    z-index: 1 !important;
+    font-size: 16px !important;
+    color: var(--aa-text-muted) !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    margin-right: 10px !important;
+}
+
+ytmusic-player-queue-item .menu,
+ytmusic-player-queue-item ytmusic-menu-renderer {
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+ytmusic-responsive-list-item-renderer {
+    position: relative !important;
+    min-height: 76px !important;
+    border-radius: 18px !important;
+    padding: 8px 16px !important;
+    margin-bottom: 6px !important;
+    transition: background 0.15s ease !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover {
+    background: var(--aa-card-elevated) !important;
+}
+
+ytmusic-responsive-list-item-renderer ytmusic-play-button-renderer {
+    transform: scale(1.25);
+}
+
+/* =========================================================
+     ALT OYNATICI ÇUBUĞU (GENİŞ ANDROID AUTO DOCK)
+     ========================================================= */
+ytmusic-player-bar,
+#player-bar-background {
+    height: var(--ytmusic-player-bar-height) !important;
+    background: var(--aa-card) !important;
+    border-top: 1px solid var(--aa-border) !important;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.7) !important;
+}
+
+ytmusic-player-bar {
+    padding: 0 24px !important;
+}
+
+/* İlerleme çubuğu: yerli konumlandırmayı bozmadan kalın ve kolay dokunulabilir */
+ytmusic-player-bar tp-yt-paper-slider#progress-bar {
+    padding: 14px 0 !important;
+    margin-top: -14px !important;
+    cursor: pointer !important;
+    --paper-slider-height: 10px !important;
+    --paper-slider-knob-color: var(--aa-accent) !important;
+    --paper-slider-active-color: var(--aa-accent) !important;
+    --paper-slider-container-color: rgba(255, 255, 255, 0.22) !important;
+    --paper-slider-knob-start-color: var(--aa-accent) !important;
+    --paper-slider-knob-start-border-color: #ffffff !important;
+}
+
+ytmusic-player-bar tp-yt-paper-slider#progress-bar #progressContainer,
+ytmusic-player-bar tp-yt-paper-slider#progress-bar #primaryProgress,
+ytmusic-player-bar tp-yt-paper-slider#progress-bar #secondaryProgress {
+    border-radius: 999px !important;
+}
+
+ytmusic-player-bar tp-yt-paper-slider#progress-bar #primaryProgress {
+    background: var(--aa-accent) !important;
+}
+
+ytmusic-player-bar tp-yt-paper-slider#progress-bar .slider-knob-inner {
+    background: var(--aa-accent) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 12px rgba(76, 141, 246, 0.7) !important;
+    transform: scale(1.6) !important;
+}
+
+/* Sol kontrol grubu + büyük süre bilgisi */
+ytmusic-player-bar #left-controls {
+    display: flex !important;
+    align-items: center !important;
+}
+
+ytmusic-player-bar #left-controls .left-controls-buttons {
+    gap: 14px !important;
+    align-items: center !important;
+}
+
+ytmusic-player-bar #left-controls yt-icon-button {
+    width: 64px !important;
+    height: 64px !important;
+    padding: 15px !important;
+    border-radius: 50% !important;
+    background: var(--aa-card-elevated) !important;
+}
+
+ytmusic-player-bar #left-controls .play-pause-button {
+    width: 78px !important;
+    height: 78px !important;
+    padding: 18px !important;
+    background: var(--aa-accent) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 22px rgba(76, 141, 246, 0.45) !important;
+}
+
+ytmusic-player-bar .time-info,
+ytmusic-player-bar #left-controls .time-info {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 78px !important;
+    margin-left: 18px !important;
+    padding: 0 10px !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.4px !important;
+    color: var(--aa-text) !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+}
+
+/* Orta bölüm: şarkı bilgisi ve kapak (butonlar gizli) */
+ytmusic-player-bar .middle-controls-buttons,
+ytmusic-player-bar #middle-controls .middle-controls-buttons {
+    display: none !important;
+}
+
+ytmusic-player-bar #middle-controls .title {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: var(--aa-text) !important;
+}
+
+ytmusic-player-bar #middle-controls .byline {
+    font-size: 15px !important;
+    color: var(--aa-text-muted) !important;
+}
+
+ytmusic-player-bar #middle-controls img.image {
+    width: 68px !important;
+    height: 68px !important;
+    border-radius: 14px !important;
+}
+
+/* Sağ kontrol grubu: ses butonu/çubuğu gizli ve hafif sola çekilmiş */
+ytmusic-player-bar #right-controls {
+    margin-right: 36px !important;
+    padding-right: 12px !important;
+    justify-content: flex-end !important;
+}
+
+ytmusic-player-bar #right-controls .volume,
+ytmusic-player-bar #right-controls yt-icon-button.volume,
+ytmusic-player-bar #right-controls #volume-slider,
+ytmusic-player-bar #right-controls tp-yt-paper-slider#volume-slider,
+ytmusic-player-bar #right-controls .volume-slider {
+    display: none !important;
+}
+
+ytmusic-player-bar #right-controls yt-icon-button {
+    width: 56px !important;
+    height: 56px !important;
+    padding: 12px !important;
+    border-radius: 50% !important;
+    background: var(--aa-card-elevated) !important;
+    margin-left: 8px !important;
+}
+
+/* Temiz koyu kaydırma çubukları (beyaz okları gizler) */
+* {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-radius: 999px !important;
+}
+
+::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
